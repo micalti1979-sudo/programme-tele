@@ -7,3 +7,4 @@ Appli web installable (PWA) qui propose une sélection de programmes télé selo
 - Réglages enregistrés uniquement sur l'appareil.
 
 Pour l'installer : ouvrir la page sur le téléphone, puis « Ajouter à l'écran d'accueil ».
+
