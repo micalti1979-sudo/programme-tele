@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ce soir à la télé</title>
+<meta name="description" content="Votre sélection de programmes télé selon vos chaînes et vos goûts, même hors ligne.">
+<meta name="theme-color" content="#150c38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Télé">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--bg:#150c38;--panel:#22145a;--line:#3d2c86;--ink:#fbf8ff;--mute:#d4c9f5;--acc:#ff3d8b;--sup:#7b5cff;--cy:#20d8f0;--yl:#ffc83d;--or:#ff7a3d;--ok:#3be0a8;--grad:linear-gradient(120deg,#6a3cff,#d92c78 55%,#c2410c)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;
+ background:radial-gradient(600px 420px at 8% 30%,rgba(255,61,139,.2),transparent 70%) fixed,radial-gradient(640px 480px at 95% 70%,rgba(32,216,240,.15),transparent 70%) fixed,var(--bg);
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,61,139,.85)}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff}
+h1{font-size:clamp(32px,8vw,54px);font-weight:900;letter-spacing:-.02em;margin:12px 0 6px}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--yl),var(--acc) 60%,var(--sup));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:rgba(34,20,90,.85);border:1px solid var(--line)}
+.seg button{min-height:42px;padding:0 14px;border-radius:12px;border:0;background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 10px}
+@media(max-width:800px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tool{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:16px;border:1.5px solid var(--line);background:rgba(34,20,90,.9);text-align:left}
+.tool b{display:block;font-size:15px}
+.tool small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;flex:none;color:#fff;font-size:18px}
+.box{background:rgba(34,20,90,.92);border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.hor .chips{margin:8px 0}
+.f{display:block;font-size:13px;color:var(--mute)}
+.f select,.f input{display:block;width:100%;margin-top:4px;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#120a30;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px}
+.chip[aria-pressed=true]{background:linear-gradient(120deg,var(--sup),#b04ad0);border-color:transparent;color:#fff}
+.tnt .chip[aria-pressed=true]{background:linear-gradient(120deg,var(--cy),#4f8dff);color:#071a2b}
+.cplus .chip[aria-pressed=true],.want .chip[aria-pressed=true],.slots .chip[aria-pressed=true]{background:linear-gradient(120deg,var(--yl),var(--or));color:#2b1300}
+.dislike .chip[aria-pressed=true]{background:transparent;border-color:var(--acc);color:#ffb3d0;text-decoration:line-through}
+.go{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-size:18px;font-weight:800;margin:14px 0 4px;box-shadow:0 10px 30px -10px var(--acc)}
+.small{font-size:13px;color:var(--mute)}
+.status{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:8px 0}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--sup),var(--acc));transition:width .2s}
+.err{border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin:10px 0;background:rgba(34,20,90,.9)}
+.hero{position:relative;overflow:hidden;border-radius:22px;margin:14px 0;background:var(--grad);min-height:260px;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph{position:absolute;top:10px;right:16px;font-size:90px;opacity:.5}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,30,.05) 20%,rgba(10,5,30,.88) 80%)}
+.hero .in{position:relative;z-index:1;padding:20px;color:#fff}
+.hero h2{font-size:clamp(26px,6vw,40px);margin:6px 0 8px}
+.crown{display:inline-block;background:var(--yl);color:#2b1300;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.meta{font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(123,92,255,.5);color:#fff;margin:0 6px 4px 0}
+.why{font-size:14px;margin:6px 0 0}
+.why b{color:#ff8ab8}
+.hero .why b{color:var(--yl)}
+h2.sec{font-size:20px;margin:22px 0 10px}
+.list{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;background:rgba(34,20,90,.92);border:1.5px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}
+.thumb{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--grad)}
+.thumb img,.thumb .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{display:grid;place-items:center;font-size:40px;color:#fff}
+.card h3{font-size:17px;margin:2px 0 4px}
+.card .meta{font-size:13px;color:var(--mute);font-weight:600}
+.card .meta b{color:var(--ink)}
+.desc{font-size:14px;color:var(--mute);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fb button{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px}
+.fb button[aria-pressed=true]{border-color:var(--ok);color:var(--ok)}
+.hero .fb button{border-color:rgba(255,255,255,.5);color:#fff}
+@media(max-width:520px){.card{grid-template-columns:96px minmax(0,1fr)}}
+details.ch{background:rgba(34,20,90,.92);border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px}
+details.ch summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-weight:700;min-height:48px}
+details.ch summary img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
+details.ch summary .small{font-weight:500;margin-left:auto;text-align:right}
+.ch ul{list-style:none;margin:0;padding:0 12px 10px}
+.ch li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.ch li b{display:inline-block;min-width:48px}
+.miss{color:#ffb3d0}
+/* panneau */
+.drawer{position:fixed;inset:0;z-index:50}
+.drawer[hidden]{display:none}
+.ov{position:absolute;inset:0;background:rgba(8,4,24,.65)}
+.dp{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);overflow-y:auto;background:var(--bg);padding:0 16px calc(24px + env(safe-area-inset-bottom));box-shadow:-20px 0 50px rgba(0,0,0,.5)}
+.dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 10px;background:var(--bg);font-weight:900;font-size:20px}
+.x{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:18px}
+.pn{display:none}.pn.on{display:block}
+.pn h3{font-size:15px;margin:18px 0 8px}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--sup)}
+.done{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;margin-top:18px}
+.mini{min-height:34px;font-size:13px;margin-top:8px}
+.install{display:none;margin:10px 0}
+.install.on{display:block}
+footer{padding:30px 0 40px;font-size:12px;color:var(--mute)}
+footer a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="live"><i></i><span id="today">Aujourd'hui</span></span>
+ <h1>Ce soir <em>à la télé</em></h1>
+ <p class="sub">Votre sélection selon vos chaînes, vos goûts et votre horaire. Fonctionne aussi hors ligne.</p>
+</header>
+
+<div class="box install" id="install">
+ <b>Installer l'appli sur votre téléphone</b>
+ <p class="small" id="installTxt" style="margin:4px 0 8px"></p>
+ <button class="chip" id="installBtn" hidden>Installer</button>
+ <button class="chip" id="installHide">Plus tard</button>
+</div>
+
+<div class="row" style="margin-top:10px">
+ <div class="seg" role="group" aria-label="Où chercher">
+  <button data-mode="tnt">📡 TNT</button><button data-mode="abos">👑 Mes abonnements</button><button data-mode="tout">✨ Tout</button>
+ </div>
+ <div class="seg" role="group" aria-label="Quel jour" id="days"></div>
+</div>
+
+<nav class="bar" aria-label="Réglages">
+ <button class="tool" data-open="pVoir"><span class="ic" style="background:linear-gradient(135deg,var(--yl),var(--or))">👁</span><span><b>Ce que je veux voir</b><small id="sumV"></small></span></button>
+ <button class="tool" data-open="pPrefs"><span class="ic" style="background:linear-gradient(135deg,var(--ok),var(--cy))">⚙</span><span><b>Mes préférences</b><small id="sumP"></small></span></button>
+ <button class="tool" data-open="pChaines"><span class="ic" style="background:linear-gradient(135deg,var(--cy),var(--sup))">📺</span><span><b>Mes chaînes</b><small id="sumC"></small></span></button>
+ <button class="tool" data-open="pGouts"><span class="ic" style="background:linear-gradient(135deg,#ff3d8b,#ff8fc6)">♥</span><span><b>Mes goûts</b><small id="sumG"></small></span></button>
+</nav>
+
+<div class="box hor">
+ <b>🕘 Horaire</b>
+ <div class="chips slots" id="slots"></div>
+ <div class="two">
+  <label class="f">À partir de<select id="from"></select></label>
+  <label class="f">Fini avant<select id="until"></select></label>
+ </div>
+</div>
+
+<button class="go" id="go">✨ Trouver mon programme</button>
+<div id="stat"></div>
+<main id="out" aria-live="polite"></main>
+
+<footer>Programmes fournis par <a href="https://xmltvfr.fr" target="_blank" rel="noopener">XML TV Fr</a>, mis à jour chaque nuit. Horaires indicatifs : vérifiez sur votre box en cas de doute. Vos réglages restent sur ce téléphone.</footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+ <div class="ov" data-close></div>
+ <div class="dp" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="dh"><span id="dt">Réglages</span><button class="x" data-close aria-label="Fermer">✕</button></div>
+
+  <section class="pn" id="pVoir">
+   <p class="small">Choisissez un ou plusieurs types de programmes. Sans choix, tout est proposé.</p>
+   <div class="chips want" id="want"></div>
+   <button class="chip mini" id="clrWant">Tout effacer</button>
+  </section>
+
+  <section class="pn" id="pPrefs">
+   <label class="tog"><input type="checkbox" id="kids"> On regarde en famille avec des enfants</label>
+   <label class="tog"><input type="checkbox" id="noRedif"> Éviter les rediffusions</label>
+   <label class="tog"><input type="checkbox" id="longOnly"> Seulement les programmes de plus de 45 minutes</label>
+   <h3>Envie du moment</h3>
+   <div class="chips" id="mood"></div>
+   <h3>Mes avis</h3>
+   <p class="small" style="margin-top:0">Les programmes notés 👍 remontent dans la sélection, ceux notés 👎 n'apparaissent plus.</p>
+   <div id="hist" class="small"></div>
+   <h3>Guide télé</h3>
+   <p class="small" id="guideInfo"></p>
+   <button class="chip mini" id="refresh">Mettre à jour le guide maintenant</button>
+   <button class="chip mini" id="reset">Réinitialiser mes réglages</button>
+  </section>
+
+  <section class="pn" id="pChaines">
+   <h3>Chaînes gratuites (TNT)</h3>
+   <div class="chips tnt" id="tnt"></div>
+   <button class="chip mini" data-all="tnt">Tout cocher / décocher</button>
+   <h3>Bouquet Canal+ <span class="small" id="canN"></span></h3>
+   <div class="chips cplus" id="canal"></div>
+   <button class="chip mini" data-all="canal">Tout le bouquet / rien</button>
+   <h3>Autres chaînes</h3>
+   <p class="small" style="margin-top:0">Le guide contient environ 400 chaînes. Cherchez-en une pour l'ajouter.</p>
+   <label class="f">Chercher une chaîne<input id="q" placeholder="ex. Mezzo, TCM, RMC Sport…" autocomplete="off"></label>
+   <div class="chips" id="others" style="margin-top:10px"></div>
+   <p class="small">Netflix, Prime Video et les autres plateformes n'ont pas de programme à heure fixe : elles ne sont pas dans le guide.</p>
+  </section>
+
+  <section class="pn" id="pGouts">
+   <h3>J'aime</h3>
+   <div class="chips" id="like"></div>
+   <h3>Je ne veux pas</h3>
+   <div class="chips dislike" id="dislike"></div>
+  </section>
+
+  <button class="done" data-close>Valider</button>
+ </div>
+</div>
+
+<script>
+{
+const TNT_IDS=[["TF1.fr","TF1"],["France2.fr","France 2"],["France3.fr","France 3"],["CanalPlus.fr","Canal+ (clair)"],["France5.fr","France 5"],["M6.fr","M6"],["Arte.fr","Arte"],["W9.fr","W9"],["TMC.fr","TMC"],["NT1.fr","TFX"],["LaChaineParlementaire.fr","LCP"],["France4.fr","France 4"],["BFMTV.fr","BFMTV"],["CNews.fr","CNews"],["LCI.fr","LCI"],["FranceInfo.fr","franceinfo"],["CStar.fr","CSTAR"],["Gulli.fr","Gulli"],["TF1SeriesFilms.fr","TF1 Séries Films"],["LEquipe21.fr","L'Équipe"],["6ter.fr","6ter"],["Numero23.fr","RMC Story"],["RMCDecouverte.fr","RMC Découverte"],["Cherie25.fr","Chérie 25"],["T18.fr","T18"],["NOVO19.fr","Novo19"]];
+const CANAL_IDS=[["CanalPlus.fr","Canal+"],["CanalPlusCinema.fr","Canal+ Cinéma(s)"],["CanalPlusSport.fr","Canal+ Sport"],["CanalPlusSport360.fr","Canal+ Sport 360"],["CanalPlusFoot.fr","Canal+ Foot"],["CanalPlusGrandEcran.fr","Canal+ Grand Écran"],["CanalPlusBoxOffice.fr","Canal+ Box Office"],["CanalPlusSeries.fr","Canal+ Séries"],["CanalPlusDocs.fr","Canal+ Docs"],["CanalPlusKIDS.fr","Canal+ Kids"],["CinePlusPremier.fr","OCS"],["CinePlusFrisson.fr","Ciné+ Frisson"],["CinePlusEmotion.fr","Ciné+ Émotion"],["CinePlusFamiz.fr","Ciné+ Family"],["CinePlusClassic.fr","Ciné+ Classic"],["CinePlusClub.fr","Ciné+ Festival"],["beINSPORTS1.fr","beIN Sports 1"],["beINSPORTS2.fr","beIN Sports 2"],["beINSPORTS3.fr","beIN Sports 3"],["Eurosport1.fr","Eurosport 1"],["Eurosport2.fr","Eurosport 2"],["InfosportPlus.fr","Infosport+"],["GolfPlus.fr","Golf+"],["Action.fr","Action"],["PolarPlus.fr","Polar+"],["ComediePlus.fr","Comédie+"],["serieclub.fr","Série Club"],["TvBreizh.fr","TV Breizh"],["RTL9.fr","RTL9"],["AB1.fr","AB1"],["ParisPremiere.fr","Paris Première"],["Teva.fr","Téva"],["OlympiaTV.fr","Olympia TV"],["NovelasTV.fr","Novelas TV"],["PlanetePlus.fr","Planète+"],["PLANETEJustice.fr","Planète+ Crime"],["PlaneteAction.fr","Planète+ Aventure"],["Museum.fr","Museum"],["UshuaiaTV.fr","Ushuaïa TV"],["Histoire.fr","Histoire TV"],["TouteHistoire.fr","Toute l'Histoire"],["Seasons.fr","Seasons"],["LaChaineMeteo.fr","La Chaîne Météo"],["ABMoteurs.fr","AutoMoto"],["Equidia.fr","Equidia"],["ES1.fr","MGG TV"],["MTV.fr","MTV"],["Mangas.fr","Mangas"],["M6Music.fr","M6 Music"],["NRJHits.fr","NRJ Hits"],["TraceUrban.fr","Trace Urban"],["RFMTV.fr","RFM TV"],["PIWI.fr","Piwi+"],["Nickelodeon.fr","Nickelodeon"],["NickelodeonJunior.fr","Nickelodeon Junior"],["TIJI.fr","Tiji"],["TeleToonPlus.fr","Télétoon+"],["CanalJ.fr","Canal J"]];
+const TNT_FILE=new Set(["TF1.fr","France2.fr","France3.fr","CanalPlus.fr","France5.fr","M6.fr","Arte.fr","W9.fr","TMC.fr","NT1.fr","LaChaineParlementaire.fr","France4.fr","BFMTV.fr","CNews.fr","CStar.fr","Gulli.fr","T18.fr","NOVO19.fr","TF1SeriesFilms.fr","LEquipe21.fr","6ter.fr","Numero23.fr","RMCDecouverte.fr","Cherie25.fr","LCI.fr","FranceInfo.fr","ParisPremiere.fr","CanalPlusSport.fr","CanalPlusCinema.fr","PlanetePlus.fr"]);
+const URL_TNT="https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz",URL_FR="https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz";
+const WANT=["Film","Série","Sport","Info","Magazine","Histoire","Découverte","Nature","Voyage","Divertissements","Jeux télé","Jeunesse","Musique"];
+const GENRES=["Films","Séries","Documentaires","Sport","Football","Rugby","Divertissement","Jeux","Humour","Polar / thriller","Science-fiction","Comédie","Drame","Animation","Histoire","Nature","Cuisine","Musique / concerts","Magazines d'info","Débats / politique","Télé-réalité","Horreur","Romance","Téléfilms","Voyage"];
+const MOODS=["Me détendre","Rire","Frissonner","Apprendre","Être captivé","En famille","Quelque chose de court"];
+const SLOTS={"Matin":["06:00","12:00"],"Midi":["12:00","14:00"],"Après-midi":["14:00","18:00"],"Fin d'après-midi":["18:00","20:30"],"Soirée":["20:30","23:30"],"Nuit":["23:00","03:00"],"Toute la journée":["06:00","05:30"]};
+const HOURS=[];for(let m=360;m<1800;m+=30){HOURS.push(String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0"))}HOURS.splice(HOURS.indexOf("21:30"),0,"21:10");
+const DEF={mode:"tout",day:0,tnt:TNT_IDS.map(x=>x[0]),canal:CANAL_IDS.map(x=>x[0]),extra:[],want:[],like:["Films","Séries"],dislike:["Télé-réalité"],mood:[],from:"20:30",until:"23:30",kids:false,noRedif:false,longOnly:false,fb:{}};
+const KEY="tele-app-v1";
+let S=JSON.parse(JSON.stringify(DEF));
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)for(const k in DEF)if(k in o)S[k]=o[k]}catch(e){}
+let CAT=[],NAMES={},LOGO={},GUIDE=null,busy=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}summ()};
+for(const [i,n] of [...TNT_IDS,...CANAL_IDS])NAMES[i]=n;
+
+/* ---------- interface ---------- */
+function dayDate(d){const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+d);return t}
+function dayLabel(d){return d===0?"Aujourd'hui":d===1?"Demain":dayDate(d).toLocaleDateString("fr-FR",{weekday:"long"})}
+function chips(el,list,key,labels){$(el).innerHTML=list.map((v,i)=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${S[key].includes(v)}">${esc(labels?labels[i]:v)}</button>`).join("")}
+function render(){
+ $("days").innerHTML=[0,1,2,3,4].map(d=>`<button data-day="${d}" aria-pressed="${S.day===d}">${esc(dayLabel(d))}</button>`).join("");
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));
+ $("today").textContent=dayLabel(S.day)+", "+dayDate(S.day).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ $("slots").innerHTML=Object.keys(SLOTS).map(k=>`<button class="chip" data-slot="${esc(k)}" aria-pressed="${SLOTS[k][0]===S.from&&SLOTS[k][1]===S.until}">${esc(k)}</button>`).join("");
+ $("from").innerHTML=HOURS.map(h=>`<option ${h===S.from?"selected":""}>${h}</option>`).join("");
+ $("until").innerHTML=HOURS.map(h=>`<option ${h===S.until?"selected":""}>${h}</option>`).join("");
+ chips("want",WANT,"want");chips("like",GENRES,"like");chips("dislike",GENRES,"dislike");chips("mood",MOODS,"mood");
+ chips("tnt",TNT_IDS.map(x=>x[0]),"tnt",TNT_IDS.map(x=>x[1]));chips("canal",CANAL_IDS.map(x=>x[0]),"canal",CANAL_IDS.map(x=>x[1]));
+ $("canN").textContent=`(${S.canal.length} sur ${CANAL_IDS.length})`;
+ others();
+ $("kids").checked=S.kids;$("noRedif").checked=S.noRedif;$("longOnly").checked=S.longOnly;
+ const e=Object.entries(S.fb);$("hist").innerHTML=e.length?e.slice(-30).reverse().map(([t,v])=>`<div>${v>0?"👍":"👎"} ${esc(t)}</div>`).join(""):"Aucun avis pour l'instant.";
+ summ();
+}
+function others(){
+ const q=$("q").value.trim().toLowerCase();
+ const known=new Set([...S.tnt,...S.canal,...TNT_IDS.map(x=>x[0]),...CANAL_IDS.map(x=>x[0])]);
+ const sel=S.extra.map(i=>[i,NAMES[i]||i]);
+ const found=q?CAT.filter(c=>!known.has(c[0])&&!S.extra.includes(c[0])&&c[1].toLowerCase().includes(q)).slice(0,30).map(c=>[c[0],c[1]]):[];
+ $("others").innerHTML=[...sel,...found].map(([i,n])=>`<button class="chip" data-k="extra" data-v="${esc(i)}" aria-pressed="${S.extra.includes(i)}">${esc(n)}</button>`).join("")||`<span class="small">${q?"Aucune chaîne trouvée.":"Aucune chaîne ajoutée."}</span>`;
+}
+function wanted(){const s=new Set();if(S.mode!=="abos")S.tnt.forEach(x=>s.add(x));if(S.mode!=="tnt"){S.canal.forEach(x=>s.add(x));S.extra.forEach(x=>s.add(x))}return [...s]}
+function summ(){
+ const n=wanted().length;$("sumC").textContent=`${n} chaîne${n>1?"s":""} pour ce mode`;
+ $("sumV").textContent=S.want.length?S.want.join(", "):"Tout";
+ $("sumG").textContent=S.like.join(", ")||"Tous les genres";
+ $("sumP").textContent=[S.kids?"En famille":"",S.noRedif?"Sans rediffusion":"",S.longOnly?"Plus de 45 min":"",S.mood.join(", ")].filter(Boolean).join(" · ")||"Par défaut";
+}
+let lastFocus=null;
+function openP(id){lastFocus=document.activeElement;document.querySelectorAll(".pn").forEach(p=>p.classList.toggle("on",p.id===id));$("dt").textContent={pVoir:"Ce que je veux voir",pPrefs:"Mes préférences",pChaines:"Mes chaînes",pGouts:"Mes goûts"}[id];$("drawer").hidden=false;document.body.style.overflow="hidden";if(id==="pPrefs")guideInfo();}
+function closeP(){$("drawer").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();if(GUIDE&&$("out").innerHTML)show()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeP()});
+document.addEventListener("click",e=>{
+ const t=e.target;
+ const c=t.closest(".chip[data-k]");
+ if(c){const k=c.dataset.k,v=c.dataset.v,a=S[k],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);
+  if(k==="like"||k==="dislike"){const o=k==="like"?"dislike":"like",j=S[o].indexOf(v);if(j>=0){S[o].splice(j,1);chips(o,GENRES,o)}}
+  if(k==="extra"){const f=CAT.find(x=>x[0]===v);if(f)NAMES[v]=f[1];others()}
+  c.setAttribute("aria-pressed",a.includes(v));if(k==="canal")$("canN").textContent=`(${S.canal.length} sur ${CANAL_IDS.length})`;save();return}
+ const al=t.closest("[data-all]");if(al){const k=al.dataset.all,all=(k==="tnt"?TNT_IDS:CANAL_IDS).map(x=>x[0]);S[k]=S[k].length===all.length?[]:all.slice();render();save();return}
+ const sl=t.closest("[data-slot]");if(sl){[S.from,S.until]=SLOTS[sl.dataset.slot];render();save();if(GUIDE&&$("out").innerHTML)show();return}
+ const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode;render();save();return}
+ const dy=t.closest("[data-day]");if(dy){S.day=+dy.dataset.day;render();save();if(GUIDE&&$("out").innerHTML)show();return}
+ const op=t.closest("[data-open]");if(op){openP(op.dataset.open);return}
+ if(t.closest("[data-close]")){closeP();return}
+ const fb=t.closest("[data-fb]");if(fb){const ti=fb.dataset.t,v=+fb.dataset.fb;if(S.fb[ti]===v)delete S.fb[ti];else{delete S.fb[ti];S.fb[ti]=v}const ks=Object.keys(S.fb);if(ks.length>80)delete S.fb[ks[0]];fb.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.fb[ti]===+x.dataset.fb));save();return}
+});
+["from","until"].forEach(id=>$(id).addEventListener("change",()=>{S[id]=$(id).value;render();save()}));
+["kids","noRedif","longOnly"].forEach(id=>$(id).addEventListener("change",()=>{S[id]=$(id).checked;save()}));
+$("q").addEventListener("input",others);
+$("clrWant").addEventListener("click",()=>{S.want=[];render();save()});
+$("reset").addEventListener("click",()=>{const fb=S.fb;S=JSON.parse(JSON.stringify(DEF));S.fb=fb;render();save()});
+$("refresh").addEventListener("click",()=>{closeP();find(true)});
+
+/* ---------- stockage du guide (IndexedDB) ---------- */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("tele",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function dbGet(k){try{const d=await idb();return await new Promise(res=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
+async function dbSet(k,v){try{const d=await idb();await new Promise(res=>{const tx=d.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}
+function guideInfo(){$("guideInfo").textContent=GUIDE?`Guide téléchargé le ${new Date(GUIDE.at).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}, ${GUIDE.ids.length} chaînes, ${GUIDE.p.length} programmes. Il se met à jour tout seul deux fois par jour quand vous êtes connecté.`:"Pas encore de guide sur ce téléphone."}
+
+/* ---------- téléchargement et lecture du guide XMLTV ---------- */
+function xd(s){return s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,"&")}
+function tdate(s){const m=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)\s*([+-]\d{4})?/.exec(s);if(!m)return 0;const z=m[7]||"+0000";const off=(+z.slice(1,3)*60+ +z.slice(3))*(z[0]==="-"?-1:1);return Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])-off*60000}
+function tag(b,n){const m=new RegExp("<"+n+"(?: [^>]*)?>([\\s\\S]*?)</"+n+">").exec(b);return m?xd(m[1].trim()):""}
+function setStat(txt,pct){$("stat").innerHTML=`<div class="status">${esc(txt)}</div>`+(pct!=null?`<div class="prog"><i style="width:${Math.round(pct)}%"></i></div>`:"")}
+async function download(ids){
+ const idset=new Set(ids),full=ids.some(i=>!TNT_FILE.has(i)),url=full?URL_FR:URL_TNT;
+ if(!("DecompressionStream" in window))throw new Error("old");
+ const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("http");
+ const total=+r.headers.get("content-length")||(full?9.5e6:1e6);let got=0;
+ const count=new TransformStream({transform(ch,ctl){got+=ch.byteLength;setStat(`Téléchargement du guide télé… ${(got/1e6).toFixed(1)} Mo sur ${(total/1e6).toFixed(1)} Mo`,Math.min(99,got/total*100));ctl.enqueue(ch)}});
+ const rd=r.body.pipeThrough(count).pipeThrough(new DecompressionStream("gzip")).pipeThrough(new TextDecoderStream()).getReader();
+ const t0=dayDate(0).getTime()-6*3600e3,t1=dayDate(6).getTime();
+ const P=[],chans={};let buf="";
+ for(;;){const {done,value}=await rd.read();if(value)buf+=value;
+  let i;
+  while((i=buf.indexOf("<channel "))>=0&&buf.indexOf("</channel>",i)>=0&&(buf.indexOf("<programme ")<0||i<buf.indexOf("<programme "))){const j=buf.indexOf("</channel>",i);const b=buf.slice(i,j);const id=(/id="([^"]+)"/.exec(b)||[])[1];if(id){chans[id]=[tag(b,"display-name"),(/<icon src="([^"]+)"/.exec(b)||[])[1]||""]}buf=buf.slice(j+10)}
+  let k=0;
+  for(;;){const a=buf.indexOf("<programme ",k);if(a<0){buf=buf.slice(k);break}const e=buf.indexOf("</programme>",a);if(e<0){buf=buf.slice(a);break}
+   const b=buf.slice(a,e);k=e+12;
+   const head=b.slice(0,b.indexOf(">"));const ch=(/channel="([^"]+)"/.exec(head)||[])[1];if(!idset.has(ch))continue;
+   const st=tdate((/start="([^"]+)"/.exec(head)||[])[1]||""),en=tdate((/stop="([^"]+)"/.exec(head)||[])[1]||"");if(!st||st<t0||st>t1)continue;
+   const cats=[...b.matchAll(/<category[^>]*>([^<]*)<\/category>/g)].map(m=>xd(m[1]));
+   P.push({c:ch,s:st,e:en||st+3600e3,t:tag(b,"title"),st:tag(b,"sub-title"),d:tag(b,"desc").slice(0,400),g:cats,i:(/<icon src="([^"]+)"/.exec(b)||[])[1]||"",r:(/<rating[^>]*>\s*<value>([^<]*)<\/value>/.exec(b)||[])[1]||"",y:tag(b,"date"),rd:b.includes("<previously-shown"),sr:(/<star-rating[^>]*>\s*<value>([^<]*)<\/value>/.exec(b)||[])[1]||""});
+  }
+  if(done)break;
+  if(buf.length>2e6)buf=buf.slice(-5e5);
+ }
+ const g={at:Date.now(),ids,full,chans,p:P};
+ await dbSet("guide",g);return g;
+}
+
+/* ---------- choix des programmes ---------- */
+const CLASS=[["Film",/film|cinéma|cinema|téléfilm|telefilm/],["Série",/série|serie|feuilleton|sitcom/],["Sport",/sport|football|rugby|tennis|basket|cyclisme|automobil|moto|golf|handball|equitation|équitation|athlétisme|ski|boxe|natation|formule/],["Info",/journal|info|actualit|news|météo|meteo|débat|politique|interview/],["Jeux télé",/^jeu|jeux|jeu |quiz/],["Divertissements",/divertissement|variét|humour|talk|spectacle|téléréalité|télé-réalité|show|cabaret|émission/],["Histoire",/histoire|histori/],["Nature",/nature|animalier|animaux|environnement|faune/],["Voyage",/voyage|découvertes|tourisme/],["Découverte",/documentaire|doc |doc$|science|découverte|culturel|reportage/],["Magazine",/magazine|mag /],["Jeunesse",/jeunesse|enfant|dessin animé|animation|jeune public/],["Musique",/musique|concert|clips|opéra|opera|ballet/]];
+function classes(p){const s=(p.g.join(" ")+" ").toLowerCase();const out=[];for(const [k,r] of CLASS)if(r.test(s))out.push(k);if(!out.length)out.push("Autre");return out}
+const GK={"Films":/film|cinéma|cinema/,"Séries":/série|serie/,"Documentaires":/documentaire|doc /,"Sport":/sport/,"Football":/football|ligue|foot/,"Rugby":/rugby/,"Divertissement":/divertissement|variét|show/,"Jeux":/^jeu|jeux|jeu /,"Humour":/humour|comique|humoristique|sketch/,"Polar / thriller":/polic|polar|thriller|crime|enquête|suspense/,"Science-fiction":/science-fiction|science fiction|fantastique|sf/,"Comédie":/comédie|comedie/,"Drame":/drame|dramatique/,"Animation":/animation|dessin animé|animé/,"Histoire":/histoire|histori/,"Nature":/nature|animalier|animaux/,"Cuisine":/cuisine|culinaire|gastronom/,"Musique / concerts":/musique|concert|opéra/,"Magazines d'info":/magazine d'information|reportage|actualit|journal/,"Débats / politique":/débat|politique/,"Télé-réalité":/téléréalité|télé-réalité|real/,"Horreur":/horreur|épouvante/,"Romance":/sentiment|romance|romantique/,"Téléfilms":/téléfilm/,"Voyage":/voyage|découvertes/};
+const MOODK={"Rire":/comédie|humour|humoristique|comique|sitcom/,"Frissonner":/polic|thriller|horreur|suspense|crime|enquête/,"Apprendre":/documentaire|histoire|science|culturel|magazine/,"Me détendre":/divertissement|série|comédie|jeu|cuisine|variét/,"Être captivé":/film|thriller|drame|série/,"En famille":/animation|famil|jeunesse|aventure|divertissement|jeu/};
+function window_(){const d=dayDate(S.day),[fh,fm]=S.from.split(":").map(Number),[uh,um]=S.until.split(":").map(Number);let a=new Date(d);a.setHours(fh,fm);let b=new Date(d);b.setHours(uh,um);if(fh<5)a.setDate(a.getDate()+1);if(b<=a)b.setDate(b.getDate()+1);return [a.getTime(),b.getTime()]}
+const hm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const BIG=new Set(["TF1.fr","France2.fr","France3.fr","M6.fr","Arte.fr","CanalPlus.fr","France5.fr","CanalPlusCinema.fr"]);
+function score(p){
+ const txt=(p.g.join(" ")+" "+p.t).toLowerCase(),cl=classes(p),dur=(p.e-p.s)/60000,why=[];
+ if(S.fb[p.t]===-1)return null;
+ if(/pas de diffusion|programme indéterminé|fin des programmes|inconnu/i.test(p.g.join(" ")+p.t))return null;
+ for(const g of S.dislike)if(GK[g]&&GK[g].test(txt))return null;
+ if(S.kids&&/-16|-18/.test(p.r))return null;
+ if(S.kids&&/érotique|adulte|charme/i.test(txt))return null;
+ if(S.longOnly&&dur<45)return null;
+ if(S.noRedif&&p.rd)return null;
+ if(S.want.length){const m=S.want.filter(w=>cl.includes(w));if(!m.length)return null;why.push(m[0].toLowerCase()+" comme demandé")}
+ let sc=40;
+ const lk=S.like.filter(g=>GK[g]&&GK[g].test(txt));sc+=Math.min(30,lk.length*15);if(lk.length)why.push("vous aimez : "+lk.slice(0,2).join(", ").toLowerCase());
+ for(const m of S.mood){if(m==="Quelque chose de court"){if(dur<=60){sc+=10;why.push("format court")}else sc-=8}else if(MOODK[m]&&MOODK[m].test(txt)){sc+=10;why.push("idéal pour "+m.toLowerCase())}}
+ if(S.kids&&/animation|famil|jeunesse|aventure/.test(txt)){sc+=8;why.push("à voir en famille")}
+ if(dur>=50&&dur<=200)sc+=8;if(dur<20)sc-=20;
+ const h=new Date(p.s).getHours(),mi=new Date(p.s).getMinutes();if(h===20&&mi>=45||h===21&&mi<=20){sc+=6}
+ if(BIG.has(p.c)&&!/journal|météo/i.test(p.g.join(" ")))sc+=5;
+ if(p.sr){const v=parseFloat(p.sr);if(v)sc+=v*3}
+ if(p.rd)sc-=4;else if(cl.includes("Film")||cl.includes("Série"))why.push("inédit");
+ if(S.fb[p.t]===1){sc+=20;why.unshift("vous l'avez aimé")}
+ if(/journal|météo|meteo/i.test(p.g.join(" "))&&!S.want.includes("Info"))sc-=25;
+ return {sc:Math.max(0,Math.min(100,sc)),why}
+}
+function phEmoji(p){const c=classes(p)[0];return {"Film":"🎬","Série":"📺","Sport":"⚽","Info":"📰","Jeux télé":"🎲","Divertissements":"⭐","Histoire":"🏛️","Nature":"🌿","Voyage":"🧭","Découverte":"🔭","Magazine":"📖","Jeunesse":"🧸","Musique":"🎵"}[c]||"📺"}
+function img(p){return /^https:\/\//.test(p.i)?`<img src="${esc(p.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+function cname(id){return NAMES[id]||(GUIDE&&GUIDE.chans[id]&&GUIDE.chans[id][0])||id}
+function fbBtns(t){const v=S.fb[t];return `<div class="fb"><button data-fb="1" data-t="${esc(t)}" aria-pressed="${v===1}">👍 J'aime</button><button data-fb="-1" data-t="${esc(t)}" aria-pressed="${v===-1}">👎 Pas pour moi</button></div>`}
+function show(){
+ const ids=new Set(wanted()),[a,b]=window_();
+ const inWin=GUIDE.p.filter(p=>ids.has(p.c)&&p.e>a&&p.s<b);
+ const now=Date.now(),cand=inWin.filter(p=>p.s>=a-15*60e3||(p.s<=now&&p.e>now+20*60e3));
+ const seen=new Set(),scored=[];
+ for(const p of cand){const r=score(p);if(!r)continue;const key=p.t+p.c;if(seen.has(key))continue;seen.add(key);scored.push({...p,...r})}
+ scored.sort((x,y)=>y.sc-x.sc||x.s-y.s);
+ const top=scored.slice(0,12);
+ let h="";
+ if(!top.length)h+=`<div class="err">Aucun programme ne correspond à ces réglages sur ce créneau. Essayez un autre horaire, d'autres chaînes ou moins de filtres.</div>`;
+ const t=top[0];
+ const meta=p=>`${esc(cname(p.c))} · ${hm(p.s)} – ${hm(p.e)}`;
+ const tags=p=>[...new Set(p.g)].slice(0,2).map(g=>`<span class="tag">${esc(g)}</span>`).join("")+(p.y?`<span class="tag">${esc(p.y)}</span>`:"")+(p.rd?`<span class="tag">Rediffusion</span>`:"");
+ const why=p=>p.why.length?`<p class="why"><b>Pourquoi :</b> ${esc(p.why.join(", "))}</p>`:"";
+ if(t)h+=`<article class="hero"><div class="ph">${phEmoji(t)}</div>${img(t)}<div class="in"><span class="crown">👑 Notre choix n°1</span><h2>${esc(t.t)}</h2><div class="meta">${meta(t)}</div><div style="margin-top:6px">${tags(t)}</div>${t.d?`<p class="desc" style="color:#eee">${esc(t.d)}</p>`:""}${why(t)}${fbBtns(t.t)}</div></article>`;
+ if(top.length>1)h+=`<h2 class="sec">Aussi pour vous</h2><div class="list">`+top.slice(1).map(p=>`<article class="card"><div class="thumb"><div class="ph">${phEmoji(p)}</div>${img(p)}</div><div><div class="meta"><b>${hm(p.s)}</b> · ${esc(cname(p.c))}</div><h3>${esc(p.t)}</h3>${tags(p)}${p.d?`<p class="desc">${esc(p.d)}</p>`:""}${why(p)}${fbBtns(p.t)}</div></article>`).join("")+`</div>`;
+ // programme complet par chaîne
+ const by={};for(const p of inWin)(by[p.c]=by[p.c]||[]).push(p);
+ const list=[...ids];const ok=list.filter(i=>by[i]),miss=list.filter(i=>!by[i]);
+ h+=`<h2 class="sec">Tout le programme, chaîne par chaîne</h2><p class="small">${ok.length} chaîne${ok.length>1?"s":""} sur ${list.length} avec un programme sur ce créneau.${miss.length?` <span class="miss">Sans programme dans le guide : ${esc(miss.map(cname).join(", "))}.</span>`:""}</p>`;
+ h+=ok.map(i=>{const ps=by[i].sort((x,y)=>x.s-y.s);const logo=GUIDE.chans[i]&&GUIDE.chans[i][1];return `<details class="ch"><summary>${/^https:\/\//.test(logo||"")?`<img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${esc(cname(i))}<span class="small">${esc(hm(ps[0].s))} ${esc(ps[0].t)}</span></summary><ul>${ps.map(p=>`<li><b>${hm(p.s)}</b> ${esc(p.t)}${p.g[0]?` <span class="small">· ${esc(p.g[0])}</span>`:""}</li>`).join("")}</ul></details>`}).join("");
+ $("out").innerHTML=h;
+ setStat(`Guide du ${new Date(GUIDE.at).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}${navigator.onLine?"":" · hors ligne"}`);
+}
+async function find(force){
+ if(busy)return;busy=true;$("go").disabled=true;
+ try{
+  const ids=wanted();
+  if(!ids.length){$("out").innerHTML=`<div class="err">Aucune chaîne pour ce mode. Cochez des chaînes dans « Mes chaînes ».</div>`;return}
+  if(!GUIDE)GUIDE=await dbGet("guide");
+  const needFull=ids.some(i=>!TNT_FILE.has(i));
+  const stale=!GUIDE||force||Date.now()-GUIDE.at>12*3600e3||ids.some(i=>!GUIDE.ids.includes(i))||(needFull&&!GUIDE.full)||dayDate(S.day).getTime()>GUIDE.at+5*86400e3;
+  if(stale&&navigator.onLine){
+   try{setStat("Téléchargement du guide télé…",1);GUIDE=await download([...new Set([...ids,...(GUIDE&&!force?GUIDE.ids:[])])])}
+   catch(e){if(!GUIDE){$("out").innerHTML=`<div class="err">${e.message==="old"?"Ce téléphone est trop ancien pour lire le guide (mettez à jour le navigateur).":"Le guide télé n'a pas pu être téléchargé. Vérifiez la connexion et réessayez."}</div>`;$("stat").innerHTML="";return}}
+  }
+  if(!GUIDE){$("out").innerHTML=`<div class="err">Vous êtes hors ligne et aucun guide n'est encore enregistré. Connectez-vous une première fois.</div>`;return}
+  show();
+ }finally{busy=false;$("go").disabled=false}
+}
+$("go").addEventListener("click",()=>find(false));
+
+/* ---------- installation ---------- */
+let deferred=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function installUI(){
+ if(standalone||localStorage.getItem("tele-hide-install"))return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ $("installTxt").textContent=deferred?"Ajoutez l'appli à votre écran d'accueil pour l'ouvrir en un geste, même sans connexion.":ios?"Dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ».":"Dans le menu du navigateur, choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».";
+ $("installBtn").hidden=!deferred;$("install").classList.add("on");
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;installUI()});
+$("installBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("install").classList.remove("on")});
+$("installHide").addEventListener("click",()=>{try{localStorage.setItem("tele-hide-install","1")}catch(e){}$("install").classList.remove("on")});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- démarrage ---------- */
+render();installUI();
+fetch("channels.json").then(r=>r.json()).then(c=>{CAT=c;for(const [i,n] of c)if(!NAMES[i])NAMES[i]=n;others()}).catch(()=>{});
+dbGet("guide").then(g=>{if(g){GUIDE=g;show()}});
+}
+</script>
+</body>
+</html>
